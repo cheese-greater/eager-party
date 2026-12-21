@@ -1,0 +1,29 @@
+/* Easter egg hunt (js/effects/egg-hunt.js). Eggs are placed by their center, in page coordinates,
+   and sit behind the page content so they can peek out from behind things. */
+
+.easter-egg {
+  position: absolute;
+  z-index: 0;
+  width: 26px;
+  height: 33px;
+  margin: -16px 0 0 -13px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.easter-egg svg { display: block; width: 100%; height: 100%; }
+.easter-egg:focus-visible { outline: 3px dashed var(--ink); outline-offset: 3px; }
+
+.easter-egg.golden {
+  animation: golden-egg-glow 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes golden-egg-glow {
+  from { filter: drop-shadow(0 0 2px #ffd166); }
+  to { filter: drop-shadow(0 0 10px #ffd166); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .easter-egg.golden { animation: none; filter: drop-shadow(0 0 6px #ffd166); }
+}

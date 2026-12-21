@@ -1,0 +1,15 @@
+/* Valentine's heartbeat on the join button (js/effects/heartbeat.js). It animates `scale`, which
+   stacks on top of the `transform` the button uses to lean toward the mouse instead of replacing it. */
+
+#join.heartbeat {
+  animation: heartbeat var(--beat-duration, 1.3s) ease-in-out infinite;
+}
+
+/* Lub, dub, rest. */
+@keyframes heartbeat {
+  0% { scale: 1; }
+  10% { scale: 1.12; }
+  20% { scale: 1.02; }
+  30% { scale: 1.09; }
+  45%, 100% { scale: 1; }
+}

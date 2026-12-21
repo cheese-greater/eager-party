@@ -1,0 +1,22 @@
+/* Balloons (js/effects/balloons.js). They float in front of the page, so they can be popped. */
+
+.balloon.decoration {
+  bottom: -130px;
+  width: 54px;
+  z-index: 5;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Sways around the bottom of the string, separately from the rise. */
+.balloon-sway {
+  transform-origin: 50% 100%;
+  animation: balloon-sway 3.4s ease-in-out infinite alternate;
+}
+
+.balloon svg { display: block; width: 100%; }
+
+@keyframes balloon-sway {
+  from { rotate: -6deg; }
+  to { rotate: 6deg; }
+}

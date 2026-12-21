@@ -1,0 +1,102 @@
+/* New Year's ball drop (js/effects/ball-drop.js): a pole hanging from the top of the
+   window on the right, a glittering ball that slides down it, and a sign underneath that shows
+   the countdown and then the new year. */
+
+.ball-drop {
+  --ball-size: 76px;
+  top: 0;
+  right: clamp(16px, 6vw, 120px);
+  width: calc(var(--ball-size) + 40px);
+  height: min(70vh, 600px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ball-drop-track {
+  position: relative;
+  flex: 1;
+  width: 100%;
+}
+
+.ball-drop-pole {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 12px;
+  margin-left: -6px;
+  background: linear-gradient(90deg, #8d8fa8, #e9ebf5, #8d8fa8);
+  border: 3px solid var(--ink);
+  border-top: none;
+}
+
+/* Centered with margins rather than a transform, since the script moves it with translateY. */
+.ball-drop-ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: var(--ball-size);
+  height: var(--ball-size);
+  filter: drop-shadow(0 0 14px rgba(255, 209, 102, 0.6));
+  will-change: transform;
+}
+
+.ball-drop-glints circle { animation: glint 1.6s ease-in-out infinite; }
+.ball-drop-glints circle:nth-child(2) { animation-delay: -0.3s; }
+.ball-drop-glints circle:nth-child(3) { animation-delay: -0.7s; }
+.ball-drop-glints circle:nth-child(4) { animation-delay: -1s; }
+.ball-drop-glints circle:nth-child(5) { animation-delay: -1.3s; }
+
+@keyframes glint {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 1; }
+}
+
+.ball-drop-sign {
+  margin-top: 10px;
+  min-width: 3.4em;
+  padding: 4px 12px;
+  font-size: 1.6rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: rgba(255, 253, 246, 0.5);
+  background: var(--ink);
+  border: 3px solid #ffd166;
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.45);
+  transition: color 0.3s, text-shadow 0.3s;
+}
+.ball-drop-sign[data-state="counting"] { color: var(--paper); }
+.ball-drop-sign[data-state="lit"] {
+  color: #ffd166;
+  text-shadow: 0 0 8px #ffd166, 0 0 22px #ff9f1c;
+}
+
+/* On phones it tucks into the top-right corner beside the title (the script ends it above the card). */
+@media (max-width: 480px) {
+  .ball-drop {
+    --ball-size: 40px;
+    right: 4px;
+    width: calc(var(--ball-size) + 24px);
+  }
+  .ball-drop-pole {
+    width: 8px;
+    margin-left: -4px;
+    border-width: 2px;
+  }
+  .ball-drop-sign {
+    margin-top: 6px;
+    font-size: 0.95rem;
+    padding: 2px 6px;
+    border-width: 2px;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ball-drop-glints circle { animation: none; opacity: 0.8; }
+}

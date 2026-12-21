@@ -1,0 +1,37 @@
+/* St. Patrick's rainbow and pot of gold (js/effects/rainbow.js), both behind the page. */
+
+.rainbow {
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+.rainbow svg { display: block; width: 100%; height: auto; }
+
+/* Each band draws itself in from the left foot to the pot, one just after another. */
+.rainbow-band {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-rainbow-band 1.6s ease-out forwards;
+  animation-delay: calc(0.3s + var(--band-index) * 0.12s);
+}
+
+@keyframes draw-rainbow-band {
+  to { stroke-dashoffset: 0; }
+}
+
+.pot-of-gold.decoration {
+  bottom: 0;
+  width: 70px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+}
+.pot-of-gold svg { display: block; width: 100%; }
+.pot-of-gold:focus-visible { outline: 4px dashed var(--paper); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rainbow-band { animation: none; stroke-dashoffset: 0; }
+}

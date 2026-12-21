@@ -1,0 +1,84 @@
+/* Seasonal colors. js/pick-theme.js sets <html data-theme="...">, and each block below
+   overrides the theme knobs declared at the top of party.css. The default party look
+   ("normal") needs no block. */
+
+:root[data-theme="christmas"] {
+  --background: linear-gradient(120deg, #b3122e, #1f7a3a, #c8102e, #0f5a2c, #b8860b, #b3122e);
+  --text: var(--paper);
+  --title: var(--paper);
+  --title-shadow: #c8102e;
+  --button: #e23a4f;
+  --button-hover: #f05467;
+  --button-text: var(--paper);
+}
+
+/* Midnight blues with a glint of gold. */
+:root[data-theme="newyear"] {
+  --background: linear-gradient(120deg, #0d0b26, #1b1035, #3a2a6e, #0b1a3a, #5a4510, #0d0b26);
+  --text: var(--paper);
+  --title: #ffd166;
+  --title-shadow: #6a4fd6;
+  --button: #ffd166;
+  --button-hover: #ffe08f;
+  --button-text: var(--ink);
+}
+
+:root[data-theme="valentine"] {
+  --background: linear-gradient(120deg, #ff4d6d, #c9184a, #ff758f, #a4133c, #e5383b, #ff4d6d);
+  --text: var(--paper);
+  --text-shadow: 0 2px 0 rgba(80, 0, 20, 0.35);
+  --title: var(--paper);
+  --title-shadow: #a4133c;
+  --button: #ffe5ec;
+  --button-hover: #fff0f4;
+  --button-text: #a4133c;
+}
+
+:root[data-theme="stpatrick"] {
+  --background: linear-gradient(120deg, #0b6e2e, #1f8a3c, #0f5a2c, #2ea043, #9a7b0a, #0b6e2e);
+  --text: var(--paper);
+  --title: var(--paper);
+  --title-shadow: #c9a227;
+  --button: #f2c14e;
+  --button-hover: #f7d374;
+  --button-text: var(--ink);
+}
+
+:root[data-theme="easter"] {
+  --background: linear-gradient(120deg, #ffd1dc, #c9f0d6, #fff4b8, #d7c8ff, #bfe6ff, #ffd1dc);
+  --title-shadow: #fff4b8;
+  --button: #ffb3c6;
+  --button-hover: #ffc8d6;
+  --button-text: var(--ink);
+}
+
+/* A night sky, mostly navy with a little red, so the fireworks stand out. */
+:root[data-theme="fourthofjuly"] {
+  --background: linear-gradient(120deg, #0b1437, #1d3557, #7a1020, #14204a, #3c3b6e, #0b1437);
+  --text: var(--paper);
+  --title: var(--paper);
+  --title-shadow: #b22234;
+  --button: #e63946;
+  --button-hover: #f25c69;
+  --button-text: var(--paper);
+}
+
+:root[data-theme="halloween"] {
+  --background: linear-gradient(120deg, #1a0b2e, #3b1060, #c2410c, #2a0f45, #120a1f, #1a0b2e);
+  --text: var(--paper);
+  --title: #ff7518;
+  --title-shadow: #3b1060;
+  --button: #ff7518;
+  --button-hover: #ff8f40;
+  --button-text: var(--ink);
+}
+
+:root[data-theme="thanksgiving"] {
+  --background: linear-gradient(120deg, #7a2e0e, #c75c1e, #9a6b0a, #5c3317, #a0461a, #7a2e0e);
+  --text: var(--paper);
+  --title: var(--paper);
+  --title-shadow: #c75c1e;
+  --button: #f2c14e;
+  --button-hover: #f7d374;
+  --button-text: var(--ink);
+}

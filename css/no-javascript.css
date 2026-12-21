@@ -1,0 +1,32 @@
+/* Only loaded when JavaScript is off, from the <noscript> in index.html's head. Everything that needs
+   a script to work is hidden, and the roast in the body's <noscript> takes the dictionary card's place. */
+
+.status,
+.card:not(.no-javascript),
+.join-spot,
+.join-reply,
+.stats,
+#leave,
+canvas.decoration { display: none; }
+
+/* Lets the roast card sit in the page's column like the dictionary card does. */
+noscript { display: contents; }
+
+/* The status line normally keeps the tilted card off the title. */
+.no-javascript { margin-top: 1.4em; }
+
+.no-javascript h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.7rem;
+  line-height: 1.15;
+  margin: 0 0 0.6em;
+  text-wrap: balance;
+}
+.no-javascript p { line-height: 1.5; margin: 0 0 0.8em; text-wrap: pretty; }
+.no-javascript ul { margin: 0 0 0.9em; padding-left: 1.3em; line-height: 1.5; }
+.no-javascript li { margin-bottom: 0.35em; text-wrap: pretty; }
+.no-javascript .plea { font-weight: 800; margin-bottom: 0; }
+
+@media (max-width: 480px) {
+  .no-javascript h2 { font-size: 1.45rem; }
+}

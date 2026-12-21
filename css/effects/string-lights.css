@@ -1,0 +1,40 @@
+/* Christmas string lights (js/effects/string-lights.js) along the top of the window. */
+
+.string-lights {
+  top: 0;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+}
+.string-lights svg { display: block; }
+
+.bulb-glass,
+.bulb-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  /* Negative delays start each bulb partway through, so they twinkle out of step. */
+  animation: bulb-twinkle 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--bulb-index) * -0.37s);
+}
+
+@keyframes bulb-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* A flash of light that runs down the string, one bulb after the next (--chase-step is set by the script). */
+.chasing .bulb-glass,
+.chasing .bulb-glow {
+  animation: bulb-chase 0.6s ease-out 2 backwards;
+  animation-delay: calc(var(--bulb-index) * var(--chase-step));
+}
+
+@keyframes bulb-chase {
+  0% { opacity: 0.3; scale: 1; }
+  25% { opacity: 1; scale: 1.5; }
+  100% { opacity: 0.85; scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb-glass, .bulb-glow { animation: none; }
+}

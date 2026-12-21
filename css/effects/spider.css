@@ -1,0 +1,48 @@
+/* Halloween spider (js/effects/spider.js). It starts just above the window; the script lengthens
+   the thread and moves the spider down it. It hangs in front of the page. */
+
+.spider {
+  top: -44px;
+  width: 44px;
+  z-index: 5;
+  transform-origin: 50% 0;
+  animation: spider-sway 3.2s ease-in-out infinite;
+}
+
+.spider-thread {
+  position: absolute;
+  top: 0;
+  left: 21.25px;
+  width: 1.5px;
+  height: 0;
+  background: rgba(255, 253, 246, 0.7);
+}
+
+.spider-body {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+}
+
+/* Legs pivot around the middle of the body and wriggle out of step. */
+.spider-legs {
+  transform-origin: 22px 24px;
+  animation: spider-wriggle 0.7s ease-in-out infinite alternate;
+}
+.spider-legs.right { animation-delay: -0.35s; }
+
+@keyframes spider-sway {
+  0%, 100% { rotate: -2deg; }
+  50% { rotate: 2deg; }
+}
+
+@keyframes spider-wriggle {
+  from { rotate: -5deg; }
+  to { rotate: 5deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spider, .spider-legs { animation: none; }
+}

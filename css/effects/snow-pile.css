@@ -1,0 +1,18 @@
+/* Snow piling up on the dictionary card (js/effects/snow-pile.js). It is a child of the card,
+   so it tilts with it. Inset from the sides to stay clear of the card's rounded corners. */
+
+.snow-pile {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: calc(100% + 1px);
+  height: 0;
+  pointer-events: none;
+}
+
+.snow-pile svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}

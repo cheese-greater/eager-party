@@ -1,0 +1,43 @@
+/* Thanksgiving turkey (js/effects/turkey.js). It walks in front of the page, so it can be clicked. */
+
+.turkey.decoration {
+  bottom: 4px;
+  left: 0;
+  width: 88px;
+  z-index: 5;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.turkey-waddle {
+  transform-origin: 50% 100%;
+  animation: turkey-waddle 0.45s ease-in-out infinite alternate;
+}
+
+.turkey svg { display: block; width: 100%; }
+.turkey svg.facing-left { scale: -1 1; }
+
+@keyframes turkey-waddle {
+  from { rotate: -6deg; translate: 0 0; }
+  to { rotate: 6deg; translate: 0 -3px; }
+}
+
+.turkey-gobble {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-weight: 900;
+  font-size: 0.95rem;
+  padding: 4px 10px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 0.15s, scale 0.15s;
+}
+.turkey.gobbling .turkey-gobble { opacity: 1; scale: 1; }

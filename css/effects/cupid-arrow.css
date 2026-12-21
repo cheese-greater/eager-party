@@ -1,0 +1,18 @@
+/* Cupid's arrows (js/effects/cupid-arrow.js). The element is a zero-size point at the arrow's tip,
+   which the script moves and rotates; the drawing hangs off to its left. */
+
+.cupid-arrow {
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 9;
+}
+
+.cupid-arrow svg {
+  position: absolute;
+  right: -1px;
+  top: -10px;
+  width: 90px;
+  height: 20px;
+}

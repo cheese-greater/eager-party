@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eager.party 🎉</title>
+  <meta name="description" content="A party that is extremely excited you showed up.">
+  <meta name="theme-color" content="#1b1035">
+  <meta name="apple-mobile-web-app-title" content="eager.party">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎉</text></svg>">
+
+  <!-- Runs before the first paint, so the page starts in today's theme colors. -->
+  <script src="/js/pick-theme.js"></script>
+
+  <link rel="stylesheet" href="/css/party.css">
+  <link rel="stylesheet" href="/css/themes.css">
+
+  <!-- One small stylesheet per seasonal effect in js/effects/. -->
+  <link rel="stylesheet" href="/css/effects/balloons.css">
+  <link rel="stylesheet" href="/css/effects/string-lights.css">
+  <link rel="stylesheet" href="/css/effects/snow-pile.css">
+  <link rel="stylesheet" href="/css/effects/ball-drop.css">
+  <link rel="stylesheet" href="/css/effects/heartbeat.css">
+  <link rel="stylesheet" href="/css/effects/cupid-arrow.css">
+  <link rel="stylesheet" href="/css/effects/rainbow.css">
+  <link rel="stylesheet" href="/css/effects/egg-hunt.css">
+  <link rel="stylesheet" href="/css/effects/spider.css">
+  <link rel="stylesheet" href="/css/effects/lightning.css">
+  <link rel="stylesheet" href="/css/effects/turkey.css">
+
+  <!-- For visitors with JavaScript off: hides everything that needs a script and shows the roast. -->
+  <noscript><link rel="stylesheet" href="/css/no-javascript.css"></noscript>
+
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <canvas id="ambient" class="decoration" aria-hidden="true"></canvas>
+  <canvas id="confetti" class="decoration" aria-hidden="true"></canvas>
+
+  <h1 id="title" aria-label="eager.party">eager.party</h1>
+
+  <p class="status" aria-hidden="true"><span id="status-typed"></span><span class="caret">|</span><span id="status-untyped"></span></p>
+  <p class="sr-only" aria-live="polite" id="status-announcer"></p>
+
+  <noscript>
+    <section class="card no-javascript" aria-labelledby="no-javascript-heading">
+      <h2 id="no-javascript-heading">You turned off JavaScript.<br>At a party.</h2>
+      <p>That's like showing up and standing in the doorway with your coat on. Are you a cop? You have to tell me if you're a cop.</p>
+      <p>Here's everything you're missing, since you asked (you didn't ask):</p>
+      <ul>
+        <li>Forty pounds of confetti. I bought it for you.</li>
+        <li>A button that yells PICK ME!!! when your mouse gets close.</li>
+        <li>A title where every letter hops. Look at it up there. Not hopping. Because of you.</li>
+        <li>A ball drop on New Year's Eve that lands at midnight. Your actual midnight.</li>
+        <li>A turkey in November who walks across the page and gobbles if you poke him.</li>
+      </ul>
+      <p>There's nothing in here to hide from, either. No ads, no trackers. There's one cookie that looks like a tracker, but it doesn't do anything; it's only there because it's funny. You don't even get the cookie.</p>
+      <p class="plea">Turn JavaScript back on and reload. I'll wait by the door. I've been waiting by the door this whole time.</p>
+    </section>
+  </noscript>
+
+  <section class="card" aria-label="Dictionary definition of eager">
+    <p class="word">ea·ger</p>
+    <p class="pronunciation">/ˈiː·ɡər/ &nbsp;adjective</p>
+    <ol id="definitions">
+      <li>So excited about something that you show up forty-five minutes early and help set up the chairs.</li>
+      <li>Refreshing a page to see if anything changed. (Nothing changed. Refresh again.)</li>
+      <li>How a dog acts when someone says the word "walk."</li>
+      <li>See: this party.</li>
+    </ol>
+    <p class="synonyms"><b>synonyms:</b> keen, raring, <span class="no-wrap">can't-even-wait</span>, <span class="no-wrap">already-in-the-car</span></p>
+    <p class="synonyms"><b>antonym:</b> <span class="no-wrap">fashionably late</span> <span class="no-wrap">(I don't know them)</span></p>
+  </section>
+
+  <div class="join-spot">
+    <button id="join" type="button">Join the party</button>
+  </div>
+  <p class="join-reply" id="join-reply" aria-live="polite"></p>
+
+  <div class="stats">
+    <span class="pill" id="guests">Guests: 1&nbsp;(you!!), I&nbsp;counted twice</span>
+    <span class="pill" id="timer">You've been here 0s</span>
+  </div>
+
+  <button id="leave" type="button">Leave the party</button>
+
+  <footer id="footer">The party started early. Obviously.</footer>
+</body>
+</html>
